@@ -60,7 +60,7 @@ psa_status_t tfm_crypto_key_wrapping_interface(psa_invec in_vec[],
         psa_key_attributes_t key_attrs;
 
         if (in_vec[1].base == NULL ||
-            in_vec[1].len != sizeof(psa_key_attributes_t) ||
+            in_vec[1].len != (sizeof(key_attrs) - TFM_CRYPTO_KEY_ATTR_OFFSET_CLIENT_SERVER) ||
             out_vec[0].base == NULL ||
             out_vec[0].len != sizeof(psa_key_id_t)) {
             return PSA_ERROR_PROGRAMMER_ERROR;
